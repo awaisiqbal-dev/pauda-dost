@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pauda Dost — Plants that survive your routine</title>
+<style>
+:root{--ink:#17301f;--green:#1d7a43;--lime:#b7e26b;--cream:#f6fbf0;--card:#fff;--mut:#5c7163}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#e9f7dc,#f6fbf0 55%,#e2f2e4);color:var(--ink)}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}
+.hero{text-align:center;padding:26px 10px 8px}.leaf{font-size:54px}
+h1{font-size:clamp(34px,6vw,56px);margin:6px 0;letter-spacing:-1px}h1 span{color:var(--green)}
+.sub{color:var(--mut);font-size:18px;max-width:640px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(23,48,31,.09)}
+label{display:block;font-weight:650;margin:14px 0 6px}select{width:100%;padding:12px;border:1.5px solid #cfe3d2;border-radius:12px;font-size:16px;background:#fff}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+button:hover{background:#166336}.plant{border:1.5px solid #e0efdf;border-radius:16px;padding:14px;margin-top:12px}
+.plant b{font-size:19px}.tag{display:inline-block;background:#e9f7dc;color:var(--green);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin:4px 4px 0 0}
+small{color:var(--mut)}ul{padding-left:20px;line-height:1.65}.score{float:right;background:var(--lime);border-radius:12px;padding:4px 10px;font-weight:800}
+footer{text-align:center;color:var(--mut);margin-top:34px}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="leaf">🌿</div><h1>Pauda <span>Dost</span></h1>
+<p class="sub">Most houseplants don't die from bad luck — they die from the wrong match. Tell Pauda Dost your light, space and routine, and get plants that can actually survive your life in Lahore.</p></div>
+
+<div class="grid">
+<section class="card"><h2>1. Your corner</h2>
+<label>Sunlight</label><select id="light"><option value="low">Low — away from window</option><option value="mid" selected>Medium — near a window</option><option value="high">High — balcony / direct sun</option></select>
+<label>Space</label><select id="space"><option value="desk">Small desk / shelf</option><option value="floor" selected>Floor corner</option><option value="balcony">Balcony / rooftop</option></select>
+<label>How often will you honestly water?</label><select id="water"><option value="rare">I forget — once in 2 weeks</option><option value="weekly" selected>About once a week</option><option value="often">Every 2–3 days, I enjoy it</option></select>
+<label>Your goal</label><select id="goal"><option value="air">Cleaner-feeling indoor air</option><option value="food">Something edible</option><option value="look" selected>Just make the room alive</option></select>
+<button onclick="recommend()">Find my plants 🌱</button>
+<div id="results"></div></section>
+
+<section class="card"><h2>2. Smog-season leaf care</h2>
+<p><small>Lahore winters coat leaves in dust. A dusty leaf photosynthesises less and looks sick even when the roots are fine.</small></p>
+<ul>
+<li>Wipe big leaves with a damp soft cloth every week.</li>
+<li>Keep plants away from the road-facing window on heavy-smog days.</li>
+<li>Water the soil, not the leaves, in cold weather.</li>
+<li>Yellow lower leaf + wet soil = overwatering, not smog. Let it dry.</li>
+<li>Group plants together — they raise humidity for each other.</li>
+</ul>
+<h2>3. Your 7-day starter plan</h2><div id="plan"><small>Pick your plants first and your watering week appears here.</small></div>
+</section>
+</div>
+<footer>Built for CrackleHacks 2026 · Theme: Plants · A student project from Lahore, Pakistan</footer>
+</div>
+<script>
+const PLANTS=[
+{name:"Snake Plant",emoji:"🪴",light:["low","mid","high"],space:["desk","floor"],water:["rare","weekly"],goal:["air","look"],care:"Water every 2–3 weeks. Almost impossible to kill.",days:14},
+{name:"Money Plant (Pothos)",emoji:"🌱",light:["low","mid"],space:["desk","floor"],water:["weekly","often"],goal:["air","look"],care:"Trails beautifully from a shelf. Water when top soil is dry.",days:7},
+{name:"Mint (Podina)",emoji:"🌿",light:["mid","high"],space:["balcony","floor"],water:["often","weekly"],goal:["food"],care:"Loves water and sun. Pinch tips for bushier growth — free chai mint.",days:3},
+{name:"Aloe Vera",emoji:"🌵",light:["mid","high"],space:["desk","balcony"],water:["rare"],goal:["look","air"],care:"Sun + neglect. Water deeply, then leave it alone.",days:14},
+{name:"Tulsi / Basil",emoji:"🍃",light:["high","mid"],space:["balcony"],water:["often","weekly"],goal:["food","air"],care:"Full sun, regular water, harvest from the top.",days:3},
+{name:"Peace Lily",emoji:"🤍",light:["low","mid"],space:["floor","desk"],water:["weekly","often"],goal:["look","air"],care:"Droops when thirsty, perks up within hours of watering.",days:5},
+{name:"Marigold (Genda)",emoji:"🌼",light:["high"],space:["balcony"],water:["often","weekly"],goal:["look"],care:"Lahore winter favourite. Deadhead spent flowers for more blooms.",days:3},
+{name:"ZZ Plant",emoji:"💚",light:["low","mid"],space:["floor","desk"],water:["rare","weekly"],goal:["look","air"],care:"Stores water in its rhizome. Thrives on being forgotten.",days:14}];
+function recommend(){
+ const L=light.value,S=space.value,W=water.value,G=goal.value;
+ const scored=PLANTS.map(p=>({p,s:(p.light.includes(L)?3:0)+(p.space.includes(S)?2:0)+(p.water.includes(W)?3:0)+(p.goal.includes(G)?2:0)}))
+   .sort((a,b)=>b.s-a.s).slice(0,3);
+ results.innerHTML=scored.map(({p,s})=>`<div class="plant"><span class="score">${s}/10 match</span><b>${p.emoji} ${p.name}</b><br><small>${p.care}</small><br><span class="tag">💧 every ~${p.days} days</span></div>`).join("");
+ const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+ plan.innerHTML="<ul>"+scored.map(({p})=>`<li><b>${p.name}</b> — water on ${days.filter((_,i)=>i%p.days===0).join(", ")||"Mon"}, check soil before every watering.</li>`).join("")+"</ul><small>Rule that saves more plants than any app: finger in soil first. Dry 2 cm down = water. Damp = wait.</small>";
+}
+recommend();
+</script></body></html>
